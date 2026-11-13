@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Новини – Contoso Ltd.{% endblock %}
+{% block content %}
+<h1>Новини</h1>
+<p class="lead">Останні події в житті компанії.</p>
+
+<h2>Останні публікації</h2>
+<div class="news-list">
+  <article class="card news-item">
+    <span class="meta">10.11.2026</span><span class="tag">реліз</span>
+    <h3>Вийшла Contoso Platform 4.2</h3>
+    <p>Швидші звіти, новий редактор маршрутів і підтримка імпорту з Excel.</p>
+  </article>
+  <article class="card news-item">
+    <span class="meta">28.10.2026</span><span class="tag">офіс</span>
+    <h3>Відкрито новий офіс в Одесі</h3>
+    <p>Команда підтримки та продажів тепер працює і в Одесі, на Садовій.</p>
+  </article>
+  <article class="card news-item">
+    <span class="meta">15.09.2026</span><span class="tag">подія</span>
+    <h3>DevDays: запис виступів доступний</h3>
+    <p>Усі доповіді конференції можна переглянути онлайн безкоштовно.</p>
+  </article>
+  <article class="card news-item">
+    <span class="meta">01.09.2026</span><span class="tag">команда</span>
+    <h3>До команди приєдналися 12 інженерів</h3>
+    <p>Розширюємо відділ розробки та команду контролю якості.</p>
+  </article>
+</div>
+{% endblock %}

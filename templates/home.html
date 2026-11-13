@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Головна – Contoso Ltd.{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Програмне забезпечення для логістики та торгівлі</h1>
+  <p class="lead">Contoso Ltd. допомагає компаніям керувати складами, маршрутами й продажами в одному місці.</p>
+  <div class="actions">
+    <a class="btn" href="{% url 'about' %}">Про компанію</a>
+    <a class="btn ghost" href="{% url 'contacts' %}">Зв’язатися з нами</a>
+  </div>
+</section>
+
+<h2>Розділи сайту</h2>
+<div class="grid">
+  <a class="card" href="{% url 'news' %}"><h3>Новини</h3><p>Релізи, події та оголошення компанії.</p></a>
+  <a class="card" href="{% url 'management' %}"><h3>Керівництво</h3><p>Команда, яка веде компанію вперед.</p></a>
+  <a class="card" href="{% url 'about' %}"><h3>Про компанію</h3><p>Історія, цифри та місія.</p></a>
+  <a class="card" href="{% url 'contacts' %}"><h3>Контакти</h3><p>Адреси офісів, телефон та email.</p></a>
+</div>
+{% endblock %}

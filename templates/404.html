@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Сторінку не знайдено – Contoso Ltd.{% endblock %}
+{% block content %}
+<div class="notfound">
+  <h1>Сторінку не знайдено</h1>
+  <p class="lead">За адресою <span class="code">{{ request.path }}</span> нічого немає. Перевірте адресу або поверніться на головну.</p>
+  <div class="hero"><div class="actions"><a class="btn" href="{% url 'home' %}">На головну</a></div></div>
+</div>
+{% endblock %}

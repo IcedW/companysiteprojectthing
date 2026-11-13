@@ -1,0 +1,29 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Contoso Ltd.{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/vs.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>Contoso Ltd.</a>
+      <nav class="nav" aria-label="Головне меню">
+        {% for item in nav %}
+        <a href="{% url item.url %}"{% if section == item.key %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main><div class="wrap">
+    {% block content %}{% endblock %}
+  </div></main>
+
+  <footer class="site-footer">
+    <div class="wrap"><span>© 2026 Contoso Ltd.</span><span>Київ · Одеса</span></div>
+  </footer>
+</body>
+</html>

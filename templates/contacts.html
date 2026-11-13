@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Контакти – Contoso Ltd.{% endblock %}
+{% block content %}
+<h1>Контакти</h1>
+<p class="lead">Напишіть або зателефонуйте нам. Відповідаємо протягом робочого дня.</p>
+
+<h2>Офіси</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Головний офіс, Київ</h3>
+    <dl>
+      <div class="contact-row"><dt>Адреса</dt><dd>вул. Хрещатик, 1</dd></div>
+      <div class="contact-row"><dt>Телефон</dt><dd><a href="tel:+380441234567">+38 044 123 45 67</a></dd></div>
+      <div class="contact-row"><dt>Email</dt><dd><a href="mailto:info@contoso.example">info@contoso.example</a></dd></div>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Офіс в Одесі</h3>
+    <dl>
+      <div class="contact-row"><dt>Адреса</dt><dd>вул. Садова, 10</dd></div>
+      <div class="contact-row"><dt>Телефон</dt><dd><a href="tel:+380481234567">+38 048 123 45 67</a></dd></div>
+    </dl>
+  </div>
+  <div class="card">
+    <h3>Графік роботи</h3>
+    <dl>
+      <div class="contact-row"><dt>Пн – Пт</dt><dd>09:00 – 18:00</dd></div>
+      <div class="contact-row"><dt>Сб – Нд</dt><dd>вихідні</dd></div>
+    </dl>
+  </div>
+</div>
+{% endblock %}
