@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ person.name }} – Contoso Ltd.{% endblock %}
+{% block crumbs %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'management' %}">Керівництво</a> › {{ person.name }}</nav>{% endblock %}
+{% block content %}
+<header class="profile">
+  <div class="avatar big">{{ person.initials }}</div>
+  <div>
+    <h1>{{ person.name }}</h1>
+    <p class="role">{{ person.role }}</p>
+  </div>
+</header>
+
+<div class="two-col">
+  <div class="text">
+    {% for para in person.bio %}<p>{{ para }}</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h3>Коротко</h3>
+    <dl>{% for key, value in person.facts %}<div class="contact-row"><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+  </div>
+</div>
+
+<h2>Інші члени команди</h2>
+<nav class="subnav" aria-label="Команда">
+  {% for p in others %}<a href="{% url 'person' p.slug %}">{{ p.name }}</a>{% endfor %}
+</nav>
+{% endblock %}

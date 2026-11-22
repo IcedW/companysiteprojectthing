@@ -1,32 +1,34 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Контакти – Contoso Ltd.{% endblock %}
 {% block content %}
 <h1>Контакти</h1>
 <p class="lead">Напишіть або зателефонуйте нам. Відповідаємо протягом робочого дня.</p>
 
-<h2>Офіси</h2>
+<h2>Країни та офіси</h2>
 <div class="grid">
+  {% for c in countries %}
+  <article class="card media stretch">
+    <img src="{% static c.image %}" alt="" loading="lazy">
+    <div class="media-body">
+      <h3><a class="stretched" href="{% url 'contacts-country' c.slug %}">{{ c.name }}</a></h3>
+      <p>{{ c.intro }}</p>
+      <span class="meta">{% for o in c.offices %}{{ o.city }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+<h2>Напряму до відділів</h2>
+<div class="grid">
+  {% for d in departments %}
   <div class="card">
-    <h3>Головний офіс, Київ</h3>
+    <h3>{{ d.name }}</h3><p>{{ d.text }}</p>
     <dl>
-      <div class="contact-row"><dt>Адреса</dt><dd>вул. Хрещатик, 1</dd></div>
-      <div class="contact-row"><dt>Телефон</dt><dd><a href="tel:+380441234567">+38 044 123 45 67</a></dd></div>
-      <div class="contact-row"><dt>Email</dt><dd><a href="mailto:info@contoso.example">info@contoso.example</a></dd></div>
+      <div class="contact-row"><dt>Email</dt><dd><a href="mailto:{{ d.email }}">{{ d.email }}</a></dd></div>
+      <div class="contact-row"><dt>Телефон</dt><dd><a href="tel:{{ d.phone|cut:' ' }}">{{ d.phone }}</a></dd></div>
     </dl>
   </div>
-  <div class="card">
-    <h3>Офіс в Одесі</h3>
-    <dl>
-      <div class="contact-row"><dt>Адреса</dt><dd>вул. Садова, 10</dd></div>
-      <div class="contact-row"><dt>Телефон</dt><dd><a href="tel:+380481234567">+38 048 123 45 67</a></dd></div>
-    </dl>
-  </div>
-  <div class="card">
-    <h3>Графік роботи</h3>
-    <dl>
-      <div class="contact-row"><dt>Пн – Пт</dt><dd>09:00 – 18:00</dd></div>
-      <div class="contact-row"><dt>Сб – Нд</dt><dd>вихідні</dd></div>
-    </dl>
-  </div>
+  {% endfor %}
 </div>
 {% endblock %}

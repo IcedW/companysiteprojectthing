@@ -1,0 +1,9 @@
+{% load static %}
+<article class="card news-card">
+  <img src="{% static item.image %}" alt="" loading="lazy">
+  <div class="news-body">
+    <div class="news-meta"><span class="meta">{{ item.date }}</span><a class="tag" href="{% url 'news:category' item.category %}">{{ item.category_name|lower }}</a></div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.text }}</p>
+  </div>
+</article>

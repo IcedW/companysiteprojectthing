@@ -1,9 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Сторінку не знайдено – Contoso Ltd.{% endblock %}
 {% block content %}
-<div class="notfound">
+<section class="notfound">
+  <p class="big-code">404</p>
   <h1>Сторінку не знайдено</h1>
-  <p class="lead">За адресою <span class="code">{{ request.path }}</span> нічого немає. Перевірте адресу або поверніться на головну.</p>
-  <div class="hero"><div class="actions"><a class="btn" href="{% url 'home' %}">На головну</a></div></div>
-</div>
+  <p class="lead">Адреси <span class="code">{{ request.path }}</span> немає на сайті. Можливо, її було переміщено, або в посиланні є помилка.</p>
+  <div class="actions">
+    <a class="btn" href="{% url 'home' %}">На головну</a>
+    <a class="btn ghost" href="{% url 'catalog:index' %}">До каталогу</a>
+  </div>
+  <h2>Куди можна перейти</h2>
+  <nav class="subnav" aria-label="Розділи сайту">
+    {% for item in nav %}<a href="{% url item.url %}">{{ item.label }}</a>{% endfor %}
+  </nav>
+</section>
 {% endblock %}

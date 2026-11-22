@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Новини{% if category %}: {{ category.name }}{% endif %} – Contoso Ltd.{% endblock %}
+{% block crumbs %}{% if category %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'news:index' %}">Новини</a> › {{ category.name }}</nav>{% endif %}{% endblock %}
+{% block content %}
+<h1>Новини{% if category %}: {{ category.name }}{% endif %}</h1>
+<p class="lead">Останні події в житті компанії.</p>
+
+<nav class="subnav" aria-label="Категорії новин">
+  <a href="{% url 'news:index' %}"{% if not category %} class="active" aria-current="page"{% endif %}>Усі</a>
+  {% for c in categories %}<a href="{% url 'news:category' c.slug %}"{% if category.slug == c.slug %} class="active" aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+</nav>
+
+<div class="news-list">
+  {% for item in items %}{% include "news/_card.html" %}
+  {% empty %}<p class="empty">У цій категорії поки немає новин</p>{% endfor %}
+</div>
+{% endblock %}

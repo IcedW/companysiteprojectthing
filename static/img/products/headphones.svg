@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="headphones">
+  <rect width="320" height="200" fill="#2d2d30"/>
+  <rect x="0" y="176" width="320" height="24" fill="#252526"/>
+  <path d="M90 120V104a70 70 0 0 1 140 0v16" fill="none" stroke="#b180d7" stroke-width="12" stroke-linecap="round"/>
+  <rect x="72" y="112" width="40" height="62" rx="14" fill="#68217a"/><rect x="208" y="112" width="40" height="62" rx="14" fill="#68217a"/>
+  <rect x="82" y="124" width="12" height="38" rx="6" fill="#b180d7"/><rect x="226" y="124" width="12" height="38" rx="6" fill="#b180d7"/>
+</svg>

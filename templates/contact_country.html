@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Контакти: {{ country.name }} – Contoso Ltd.{% endblock %}
+{% block crumbs %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'contacts' %}">Контакти</a> › {{ country.name }}</nav>{% endblock %}
+{% block content %}
+<h1>{{ country.name }}</h1>
+<p class="lead">{{ country.intro }}</p>
+
+<nav class="subnav" aria-label="Країни">
+  {% for c in countries %}<a href="{% url 'contacts-country' c.slug %}"{% if c.slug == country.slug %} class="active" aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+</nav>
+
+<img class="banner" src="{% static country.image %}" alt="" width="640" height="360">
+
+<h2>Офіси</h2>
+<div class="grid">
+  {% for office in country.offices %}
+  <div class="card">
+    <h3>{{ office.city }}</h3>
+    <dl>
+      <div class="contact-row"><dt>Адреса</dt><dd>{{ office.address }}</dd></div>
+      <div class="contact-row"><dt>Телефон</dt><dd><a href="tel:{{ office.phone|cut:' ' }}">{{ office.phone }}</a></dd></div>
+      <div class="contact-row"><dt>Email</dt><dd><a href="mailto:{{ office.email }}">{{ office.email }}</a></dd></div>
+      <div class="contact-row"><dt>Графік</dt><dd>{{ office.hours }}</dd></div>
+    </dl>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -8,6 +8,8 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
+    "catalog",
+    "news",
 ]
 
 MIDDLEWARE = [
@@ -25,6 +27,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
+                "company_site.context_processors.site",
             ],
         },
     },

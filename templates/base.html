@@ -3,13 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}Contoso Ltd. — програмне забезпечення для логістики та торгівлі.{% endblock %}">
+  <meta name="theme-color" content="#68217a">
   <title>{% block title %}Contoso Ltd.{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'css/vs.css' %}">
 </head>
 <body>
+  <a class="skip" href="#main">До змісту</a>
+
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap bar">
       <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>Contoso Ltd.</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Відкрити меню">
+      <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
       <nav class="nav" aria-label="Головне меню">
         {% for item in nav %}
         <a href="{% url item.url %}"{% if section == item.key %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a>
@@ -18,12 +25,40 @@
     </div>
   </header>
 
-  <main><div class="wrap">
+  <main id="main"><div class="wrap">
+    {% block crumbs %}{% endblock %}
     {% block content %}{% endblock %}
   </div></main>
 
   <footer class="site-footer">
-    <div class="wrap"><span>© 2026 Contoso Ltd.</span><span>Київ · Одеса</span></div>
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>Contoso Ltd.</a>
+        <p>Програмне забезпечення для логістики та торгівлі з 2009 року.</p>
+      </div>
+      <div>
+        <h4>Розділи</h4>
+        <ul>{% for item in nav %}<li><a href="{% url item.url %}">{{ item.label }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4>Підрозділи</h4>
+        <ul>
+          <li><a href="{% url 'catalog:category' 'gadgets' %}">Гаджети</a></li>
+          <li><a href="{% url 'news:category' 'releases' %}">Релізи</a></li>
+          <li><a href="{% url 'about-page' 'history' %}">Наша історія</a></li>
+          <li><a href="{% url 'contacts-country' 'france' %}">Офіс у Франції</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <ul>
+          <li><a href="mailto:info@contoso.example">info@contoso.example</a></li>
+          <li><a href="tel:+380441234567">+38 044 123 45 67</a></li>
+          <li>Київ · Одеса · Париж · Відень</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar"><div class="wrap"><span>© 2026 Contoso Ltd.</span><a href="#main">Нагору ↑</a></div></div>
   </footer>
 </body>
 </html>

@@ -2,13 +2,18 @@
 {% block title %}Керівництво – Contoso Ltd.{% endblock %}
 {% block content %}
 <h1>Керівництво компанії</h1>
-<p class="lead">Люди, які відповідають за напрям розвитку Contoso.</p>
+<p class="lead">Люди, які відповідають за напрям розвитку Contoso. Відкрийте профіль, щоб дізнатися більше.</p>
 
-<h2>Команда</h2>
-<div class="grid">
-  <div class="card person"><div class="avatar">ОК</div><div><h3>Олена Коваленко</h3><div class="role">Генеральний директор</div><p>Очолює компанію з 2016 року.</p></div></div>
-  <div class="card person"><div class="avatar">АШ</div><div><h3>Андрій Шевченко</h3><div class="role">Технічний директор</div><p>Відповідає за архітектуру продуктів.</p></div></div>
-  <div class="card person"><div class="avatar">МБ</div><div><h3>Марія Бондаренко</h3><div class="role">Фінансовий директор</div><p>Керує фінансами та плануванням.</p></div></div>
-  <div class="card person"><div class="avatar">ІМ</div><div><h3>Ігор Мельник</h3><div class="role">Директор з розробки</div><p>Керує командами розробників і QA.</p></div></div>
+<div class="grid people">
+  {% for p in people %}
+  <article class="card person stretch">
+    <div class="avatar">{{ p.initials }}</div>
+    <div>
+      <h3><a class="stretched" href="{% url 'person' p.slug %}">{{ p.name }}</a></h3>
+      <div class="role">{{ p.role }}</div>
+      <p>{{ p.bio.0 }}</p>
+    </div>
+  </article>
+  {% endfor %}
 </div>
 {% endblock %}

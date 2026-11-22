@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="mouse">
+  <rect width="320" height="200" fill="#2d2d30"/>
+  <rect x="0" y="176" width="320" height="24" fill="#252526"/>
+  <rect x="118" y="30" width="84" height="132" rx="42" fill="#68217a"/>
+  <path d="M160 30v54M118 84h84" stroke="#252526" stroke-width="4"/>
+  <rect x="154" y="48" width="12" height="22" rx="6" fill="#b180d7"/>
+</svg>

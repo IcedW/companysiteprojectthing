@@ -1,0 +1,16 @@
+{% load static %}
+<article class="card product stretch{% if product.is_premium %} premium{% endif %}">
+  <img class="product-img" src="{% static product.image %}" alt="" loading="lazy">
+  <div class="product-body">
+    <div class="product-top">
+      <span class="pill">{{ product.category_name }}</span>
+      {% if product.discount > 0 %}<span class="badge">−{{ product.discount }}%</span>{% endif %}
+    </div>
+    <h3><a class="stretched" href="{% url 'catalog:product' product.slug %}">{{ product.name }}</a></h3>
+    {% if product.is_premium %}<p class="premium-label">Преміальний товар</p>{% endif %}
+    <div class="price-row">
+      <strong class="price">{{ product.final_price|floatformat:2 }} грн</strong>
+      {% if product.discount > 0 %}<s class="old-price">{{ product.price|floatformat:2 }} грн</s>{% endif %}
+    </div>
+  </div>
+</article>

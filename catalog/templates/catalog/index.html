@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Каталог{% if category %}: {{ category.name }}{% endif %} – Contoso Ltd.{% endblock %}
+{% block crumbs %}{% if category %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'catalog:index' %}">Каталог</a> › {{ category.name }}</nav>{% endif %}{% endblock %}
+{% block content %}
+<h1>Каталог{% if category %}: {{ category.name }}{% endif %}</h1>
+<p class="lead">Знайдено товарів: <span class="accent">{{ products|length }}</span></p>
+
+<nav class="subnav" aria-label="Категорії">
+  <a href="{% url 'catalog:index' %}"{% if not category %} class="active" aria-current="page"{% endif %}>Усі</a>
+  {% for c in categories %}<a href="{% url 'catalog:category' c.slug %}"{% if category.slug == c.slug %} class="active" aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+</nav>
+
+<div class="product-grid spaced">
+  {% for product in products %}{% include "catalog/_card.html" %}
+  {% empty %}<p class="empty">Товарів поки немає</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="cable">
+  <rect width="320" height="200" fill="#2d2d30"/>
+  <rect x="0" y="176" width="320" height="24" fill="#252526"/>
+  <path d="M50 150c60 0 40-90 110-90s50 90 110 90" fill="none" stroke="#b180d7" stroke-width="8" stroke-linecap="round"/>
+  <rect x="26" y="136" width="32" height="28" rx="6" fill="#68217a"/><rect x="262" y="136" width="32" height="28" rx="6" fill="#68217a"/>
+  <rect x="34" y="146" width="16" height="8" rx="2" fill="#4ec9b0"/><rect x="270" y="146" width="16" height="8" rx="2" fill="#4ec9b0"/>
+</svg>

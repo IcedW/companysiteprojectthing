@@ -1,23 +1,35 @@
-from django.urls import path
+from django.urls import include, path, re_path
+from django.views.generic import RedirectView
 
 from . import views
 
 urlpatterns = [
     path("", views.home, name="home"),
-    path("news/", views.news, name="news"),
-    path("management/", views.management, name="management"),
-    path("about/", views.about, name="about"),
-    path("contacts/", views.contacts, name="contacts"),
-    path("contact/", views.contacts, name="contact-alt"),
 
-    # catch-all для кожного розділу — завжди ПІСЛЯ точних адрес.
-    # <path:extra> ловить будь-який залишок, включно зі слешами,
-    # тому /news/2026 і /news/a/b/c/ працюють однаково.
-    path("news/<path:extra>", views.news, name="news-catchall"),
-    path("management/<path:extra>", views.management, name="mgmt-catchall"),
-    path("about/<path:extra>", views.about, name="about-catchall"),
-    path("contacts/<path:extra>", views.contacts, name="contacts-catchall"),
-    path("contact/<path:extra>", views.contacts, name="contact-alt-catchall"),
+    # Окремі застосунки проєкту (кожен має власні urls.py)
+    path("catalog/", include("catalog.urls")),
+    path("news/", include("news.urls")),
+
+    # Керівництво: /management/, підрозділ /management/kovalenko, решта → розділ
+    path("management/", views.management, name="management"),
+    re_path(r"^management/(?P<slug>[-\w]+)/?$", views.person, name="person"),
+    re_path(r"^management/.+$", views.management),
+
+    # Про компанію: /about/history, /about/mission, /about/values
+    path("about/", views.about, name="about"),
+    re_path(r"^about/(?P<slug>[-\w]+)/?$", views.about_page, name="about-page"),
+    re_path(r"^about/.+$", views.about),
+
+    # Контакти: /contacts/france, /contacts/ukraine, /contacts/austria
+    path("contacts/", views.contacts, name="contacts"),
+    re_path(r"^contacts/(?P<country>[-\w]+)/?$", views.contacts_country, name="contacts-country"),
+    re_path(r"^contacts/.+$", views.contacts),
+
+    # Старий варіант адреси: /contact/... → /contacts/... (переадресація 301)
+    re_path(r"^contact/(?P<rest>.*)$", RedirectView.as_view(url="/contacts/%(rest)s", permanent=True)),
+
+    # Усе інше — неіснуючий розділ: 404 (або переадресація, якщо бракує слеша)
+    re_path(r"^.*$", views.unknown),
 ]
 
 handler404 = "company_site.views.not_found"
