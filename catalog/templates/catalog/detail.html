@@ -1,31 +1,39 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}{{ product.name }} – Каталог – Contoso Ltd.{% endblock %}
+{% load static site_filters %}
+{% block title %}{{ product.name }} – Каталог – {{ block.super }}{% endblock %}
 {% block description %}{{ product.description }}{% endblock %}
-{% block crumbs %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'catalog:index' %}">Каталог</a> › <a href="{% url 'catalog:category' product.category %}">{{ product.category_name }}</a> › {{ product.name }}</nav>{% endblock %}
+{% block crumbs %}<a href="{% url 'catalog:index' %}">{{ block.super }}</a> › <a href="{% url 'catalog:category' product.category %}">{{ product.category_name }}</a> › {{ product.name }}{% endblock %}
 {% block content %}
+{% with p=pricing %}
 <div class="detail">
   <img class="detail-img{% if product.is_premium %} premium{% endif %}" src="{% static product.image %}" alt="{{ product.name }}" width="320" height="200">
   <div>
     <span class="pill">{{ product.category_name }}</span>
+    {% for label in p.badges %}<span class="badge">{{ label }}</span> {% endfor %}
     <h1>{{ product.name }}</h1>
-    {% if product.is_premium %}<p class="premium-label">Преміальний товар</p>{% endif %}
     <div class="price-row big">
-      <strong class="price">{{ product.final_price|floatformat:2 }} грн</strong>
-      {% if product.discount > 0 %}<s class="old-price">{{ product.price|floatformat:2 }} грн</s><span class="badge">−{{ product.discount }}%</span>{% endif %}
+      <strong class="price">{{ p.final|money }}</strong>
+      {% if p.has_discount %}<s class="old-price">{{ p.old|money }}</s><span class="badge">−{{ product.discount }}%</span>{% endif %}
     </div>
+    {% if p.has_discount %}<p class="group-note">Ви економите {{ p.saving|money }}.</p>{% else %}<p class="group-note">Без знижки — ціна фіксована.</p>{% endif %}
     <p class="lead">{{ product.description }}</p>
     <div class="actions"><a class="btn" href="{% url 'contacts' %}">Замовити</a><a class="btn ghost" href="{% url 'catalog:index' %}">← До каталогу</a></div>
   </div>
 </div>
+{% endwith %}
 
 <h2>Характеристики</h2>
 <table class="specs">
   {% for key, value in product.specs %}<tr><th scope="row">{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}
 </table>
 
-{% if related %}
-<h2>Схожі товари</h2>
+{% with total=related|length %}
+{% if total %}
+<h2>Схожі товари <span class="meta">({{ total }})</span></h2>
 <div class="product-grid">{% for product in related %}{% include "catalog/_card.html" %}{% endfor %}</div>
 {% endif %}
+{% endwith %}
+{% endblock %}
+{% block help_strip %}{{ block.super }}
+      <span class="help-extra">Питання щодо «{{ product.name }}»? <a href="{% url 'complaint' %}">Залишити звернення</a></span>
 {% endblock %}

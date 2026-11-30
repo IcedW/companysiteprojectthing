@@ -1,12 +1,16 @@
 {% extends "base.html" %}
-{% block title %}{{ person.name }} – Contoso Ltd.{% endblock %}
-{% block crumbs %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'management' %}">Керівництво</a> › {{ person.name }}</nav>{% endblock %}
+{% load site_filters %}
+{% block title %}{{ person.name }} – {{ block.super }}{% endblock %}
+{% block crumbs %}<a href="{% url 'management' %}">{{ block.super }}</a> › {{ person.name }}{% endblock %}
 {% block content %}
 <header class="profile">
   <div class="avatar big">{{ person.initials }}</div>
   <div>
     <h1>{{ person.name }}</h1>
     <p class="role">{{ person.role }}</p>
+    {% if person.slug == team.veteran.slug %}<span class="tag">найдовший стаж у команді</span>
+    {% elif person.slug == team.newest.slug %}<span class="tag">наймолодший за стажем</span>
+    {% endif %}
   </div>
 </header>
 
@@ -16,12 +20,17 @@
   </div>
   <div class="card">
     <h3>Коротко</h3>
-    <dl>{% for key, value in person.facts %}<div class="contact-row"><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+    <dl>
+      {% for key, value in person.facts %}<div class="contact-row"><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+      <div class="contact-row"><dt>Стаж</dt><dd>{{ person.tenure }} {{ person.tenure|plural_uk:"рік,роки,років" }} (середній по команді — {{ team.average_tenure }})</dd></div>
+    </dl>
   </div>
 </div>
 
-<h2>Інші члени команди</h2>
+{% with total=colleagues|length %}
+<h2>{% if total %}Ще {{ total }} {{ total|plural_uk:"колега,колеги,колег" }} у команді{% else %}Команда{% endif %}</h2>
 <nav class="subnav" aria-label="Команда">
-  {% for p in others %}<a href="{% url 'person' p.slug %}">{{ p.name }}</a>{% endfor %}
+  {% for p in colleagues %}<a href="{% url 'person' p.slug %}">{{ p.name }}</a>{% endfor %}
 </nav>
+{% endwith %}
 {% endblock %}

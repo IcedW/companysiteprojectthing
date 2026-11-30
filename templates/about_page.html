@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{{ page.title }} – Про компанію – Contoso Ltd.{% endblock %}
-{% block crumbs %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'about' %}">Про компанію</a> › {{ page.title }}</nav>{% endblock %}
+{% block title %}{{ page.title }} – Про компанію – {{ block.super }}{% endblock %}
+{% block crumbs %}<a href="{% url 'about' %}">{{ block.super }}</a> › {{ page.title }}{% endblock %}
 {% block content %}
 <h1>{{ page.title }}</h1>
 <p class="lead">{{ page.intro }}</p>

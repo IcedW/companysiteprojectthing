@@ -1,9 +1,21 @@
+class Category:
+    """Категорія товарів (користувацький клас)."""
+
+    def __init__(self, slug, name, description):
+        self.slug = slug
+        self.name = name
+        self.description = description
+
+    def __str__(self):
+        return self.name
+
+
 CATEGORIES = [
-    {"slug": "gadgets", "name": "Гаджети"},
-    {"slug": "peripherals", "name": "Периферія"},
-    {"slug": "accessories", "name": "Аксесуари"},
+    Category("gadgets", "Гаджети", "Навушники, колонки та ноутбуки для роботи й розваг."),
+    Category("peripherals", "Периферія", "Монітори, клавіатури та миші для комфортного робочого місця."),
+    Category("accessories", "Аксесуари", "Чохли, кабелі та зарядні пристрої на кожен день."),
 ]
-_CATEGORY_NAMES = {c["slug"]: c["name"] for c in CATEGORIES}
+_CATEGORY_NAMES = {c.slug: c.name for c in CATEGORIES}
 
 
 class Product:
@@ -28,6 +40,11 @@ class Product:
     @property
     def final_price(self):
         return round(self.price * (1 - self.discount / 100), 2)
+
+    @property
+    def saving(self):
+        """Скільки гривень економить знижка."""
+        return round(self.price - self.final_price, 2)
 
     @property
     def is_premium(self):

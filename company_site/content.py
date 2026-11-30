@@ -1,3 +1,28 @@
+from datetime import date
+
+
+class Person:
+    """Член керівної команди (користувацький клас)."""
+
+    def __init__(self, slug, name, initials, role, since, bio, facts):
+        self.slug = slug
+        self.name = name
+        self.initials = initials
+        self.role = role
+        self.since = since  # рік початку роботи в компанії
+        self.bio = bio  # список абзаців
+        self.facts = facts  # список пар (назва, значення)
+
+    @property
+    def tenure(self):
+        """Скільки повних років людина працює в компанії."""
+        return date.today().year - self.since
+
+    @property
+    def surname(self):
+        return self.name.split()[-1]
+
+
 # Статичний вміст розділів головного застосунку (без бази даних).
 
 STATS = [
@@ -39,7 +64,7 @@ DEPARTMENTS = [
      "email": "press@contoso.example", "phone": "+38 044 123 45 72"},
 ]
 
-PEOPLE = [
+_PEOPLE_DATA = [
     {"slug": "kovalenko", "name": "Олена Коваленко", "initials": "ОК", "role": "Генеральний директор", "since": 2016,
      "bio": ["Очолює Contoso з 2016 року. Під її керівництвом компанія вийшла на міжнародні ринки та втричі збільшила команду.",
              "Починала як інженерка з аналізу даних, тому добре розуміє і технічний, і бізнесовий бік продуктів."],
@@ -57,6 +82,8 @@ PEOPLE = [
              "Підтримує внутрішню школу для молодих інженерів."],
      "facts": [("Відповідає за", "розробку та якість"), ("Досвід в ІТ", "понад 12 років"), ("В компанії з", "2021 року")]},
 ]
+
+PEOPLE = [Person(**data) for data in _PEOPLE_DATA]
 
 ABOUT_PAGES = [
     {"slug": "history", "title": "Наша історія", "image": "img/about-history.svg",

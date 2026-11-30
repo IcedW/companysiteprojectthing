@@ -8,23 +8,48 @@ from news.data import NEWS
 from .content import (ABOUT_PAGES, CONTACT_COUNTRIES, DEPARTMENTS, PEOPLE, STATS)
 
 
+def _team_summary():
+    """Словник про команду: містить список об'єктів Person та окремих людей."""
+    return {
+        "people": PEOPLE,
+        "leader": PEOPLE[0],
+        "veteran": max(PEOPLE, key=lambda p: p.tenure),
+        "newest": min(PEOPLE, key=lambda p: p.tenure),
+        "average_tenure": round(sum(p.tenure for p in PEOPLE) / len(PEOPLE), 1),
+    }
+
+
 def home(request):
-    return render(request, "home.html",
-                  {"stats": STATS, "products": PRODUCTS[:6], "latest_news": NEWS[:3]})
+    on_sale = sorted((p for p in PRODUCTS if p.discount > 0), key=lambda p: -p.discount)
+    context = {
+        "stats": STATS,
+        # складний словник: колекції об'єктів класу Product
+        "showcase": {
+            "popular": PRODUCTS[:6],
+            "on_sale": on_sale[:3],
+            "premium": [p for p in PRODUCTS if p.is_premium],
+        },
+        "latest_news": NEWS[:3],
+    }
+    return render(request, "home.html", context)
 
 
 # ---------- Керівництво ----------
 def management(request):
-    return render(request, "management.html", {"people": PEOPLE})
+    return render(request, "management.html", {"team": _team_summary()})
 
 
 def person(request, slug):
     """/management/kovalenko ..."""
-    found = next((p for p in PEOPLE if p["slug"] == slug), None)
+    found = next((p for p in PEOPLE if p.slug == slug), None)
     if found is None:
         return management(request)
-    others = [p for p in PEOPLE if p["slug"] != slug]
-    return render(request, "person.html", {"person": found, "others": others})
+    context = {
+        "person": found,
+        "colleagues": [p for p in PEOPLE if p.slug != slug],
+        "team": _team_summary(),
+    }
+    return render(request, "person.html", context)
 
 
 # ---------- Про компанію ----------
@@ -78,3 +103,42 @@ def unknown(request):
         if match is not None and match.func is not unknown:
             return HttpResponsePermanentRedirect(request.path + "/")
     return not_found(request)
+
+
+# ---------- Скарга на товар або послугу ----------
+def complaint(request):
+    errors = {}
+    values = {
+        "full_name": "",
+        "email": "",
+        "phone": "",
+        "subject_type": "product",
+        "subject": "",
+        "description": "",
+    }
+
+    if request.method == "POST":
+        for key in values:
+            values[key] = request.POST.get(key, "").strip()
+
+        if not values["full_name"]:
+            errors["full_name"] = "Вкажіть ваше ім’я."
+        if not values["email"] and not values["phone"]:
+            errors["contact"] = "Вкажіть email або номер телефону."
+        if values["subject_type"] not in ("product", "service"):
+            errors["subject_type"] = "Оберіть товар або послугу."
+        if not values["subject"]:
+            errors["subject"] = "Вкажіть назву товару або послуги."
+        if not values["description"]:
+            errors["description"] = "Опишіть суть скарги."
+
+        if not errors:
+            return render(request, "complaint.html", {
+                "submitted": True,
+                "values": values,
+            })
+
+    return render(request, "complaint.html", {
+        "errors": errors,
+        "values": values,
+    })

@@ -1,17 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Каталог{% if category %}: {{ category.name }}{% endif %} – Contoso Ltd.{% endblock %}
-{% block crumbs %}{% if category %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'catalog:index' %}">Каталог</a> › {{ category.name }}</nav>{% endif %}{% endblock %}
+{% load site_filters %}
+{% block title %}{% if page.active %}{{ page.active.name }} – {% endif %}Каталог – {{ block.super }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block crumbs %}{% if page.active %}<a href="{% url 'catalog:index' %}">{{ block.super }}</a> › {{ page.active.name }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block content %}
-<h1>Каталог{% if category %}: {{ category.name }}{% endif %}</h1>
-<p class="lead">Знайдено товарів: <span class="accent">{{ products|length }}</span></p>
+<h1>Каталог{% if page.active %}: {{ page.active.name }}{% endif %}</h1>
+<p class="lead">{{ page.description }}</p>
 
 <nav class="subnav" aria-label="Категорії">
-  <a href="{% url 'catalog:index' %}"{% if not category %} class="active" aria-current="page"{% endif %}>Усі</a>
-  {% for c in categories %}<a href="{% url 'catalog:category' c.slug %}"{% if category.slug == c.slug %} class="active" aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+  <a href="{% url 'catalog:index' %}"{% if not page.active %} class="active" aria-current="page"{% endif %}>Усі</a>
+  {% for c in filters %}<a href="{% url 'catalog:category' c.slug %}"{% if page.active.slug == c.slug %} class="active" aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
 </nav>
 
-<div class="product-grid spaced">
-  {% for product in products %}{% include "catalog/_card.html" %}
-  {% empty %}<p class="empty">Товарів поки немає</p>{% endfor %}
-</div>
+{% if summary %}
+  {% with s=summary %}
+  <section class="stats spaced" aria-label="Підсумок вибору">
+    <div class="card stat"><strong>{{ s.count }}</strong><span>{{ s.count|plural_uk:"товар,товари,товарів" }} у виборі</span></div>
+    <div class="card stat"><strong>{{ s.average|money }}</strong><span>середня ціна</span></div>
+    <div class="card stat"><strong>{{ s.on_sale }}</strong><span>{{ s.on_sale|plural_uk:"товар,товари,товарів" }} зі знижкою</span></div>
+  </section>
+  <p class="group-note">Від <a class="link" href="{% url 'catalog:product' s.cheapest.slug %}">{{ s.cheapest.name }}</a> ({{ s.cheapest.final_price|money }})
+    до <a class="link" href="{% url 'catalog:product' s.priciest.slug %}">{{ s.priciest.name }}</a> ({{ s.priciest.final_price|money }}).</p>
+  {% endwith %}
+{% endif %}
+
+{% for group in groups %}
+  {% with count=group.products|length %}
+  <div class="section-head group-head">
+    {% if page.active %}<h2>{{ count }} {{ count|plural_uk:"товар,товари,товарів" }}</h2>{% else %}<h2>{{ group.category.name }}</h2>{% endif %}
+    <span class="meta">разом {{ group.subtotal|money }}{% if group.discounted %} · зі знижкою {{ group.discounted|length }} з {{ count }}{% endif %}</span>
+  </div>
+  {% if not page.active %}<p class="group-note">{{ group.category.description }}</p>{% endif %}
+  <div class="product-grid">
+    {% for product in group.products %}{% include "catalog/_card.html" %}{% endfor %}
+  </div>
+  {% endwith %}
+{% empty %}
+  <p class="empty spaced">Товарів поки немає</p>
+{% endfor %}
 {% endblock %}

@@ -1,19 +1,31 @@
 {% extends "base.html" %}
-{% block title %}Керівництво – Contoso Ltd.{% endblock %}
+{% load site_filters %}
+{% block title %}Керівництво – {{ block.super }}{% endblock %}
 {% block content %}
 <h1>Керівництво компанії</h1>
-<p class="lead">Люди, які відповідають за напрям розвитку Contoso. Відкрийте профіль, щоб дізнатися більше.</p>
+<p class="lead">Люди, які відповідають за напрям розвитку {{ company.name }}. Відкрийте профіль, щоб дізнатися більше.</p>
 
-<div class="grid people">
-  {% for p in people %}
+{% with t=team %}
+<section class="stats">
+  <div class="card stat"><strong>{{ t.people|length }}</strong><span>{{ t.people|length|plural_uk:"керівник,керівники,керівників" }} у команді</span></div>
+  <div class="card stat"><strong>{{ t.average_tenure }}</strong><span>середній стаж у компанії, років</span></div>
+  <div class="card stat"><strong>{{ t.veteran.tenure }}</strong><span>найдовший стаж: {{ t.veteran.surname }}</span></div>
+</section>
+
+<div class="grid people spaced">
+  {% for p in t.people %}
   <article class="card person stretch">
     <div class="avatar">{{ p.initials }}</div>
     <div>
       <h3><a class="stretched" href="{% url 'person' p.slug %}">{{ p.name }}</a></h3>
       <div class="role">{{ p.role }}</div>
       <p>{{ p.bio.0 }}</p>
+      <span class="meta">{{ p.tenure }} {{ p.tenure|plural_uk:"рік,роки,років" }} у компанії{% if p.slug == t.leader.slug %} · очолює команду{% endif %}</span>
     </div>
   </article>
+  {% empty %}
+  <p class="empty">Інформація про керівництво готується</p>
   {% endfor %}
 </div>
+{% endwith %}
 {% endblock %}

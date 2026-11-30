@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{% block description %}Contoso Ltd. — програмне забезпечення для логістики та торгівлі.{% endblock %}">
+  {# Блоки з типовими значеннями: дочірні сторінки беруть їх через {{ block.super }} #}
+  <meta name="description" content="{% block description %}{{ company.name }} — {{ company.tagline }}{% endblock %}">
   <meta name="theme-color" content="#68217a">
-  <title>{% block title %}Contoso Ltd.{% endblock %}</title>
+  <title>{% block title %}{{ company.name }}{% endblock %}</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'css/vs.css' %}">
 </head>
@@ -14,7 +15,7 @@
 
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>Contoso Ltd.</a>
+      <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>{{ company.name }}</a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Відкрити меню">
       <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
       <nav class="nav" aria-label="Головне меню">
@@ -26,15 +27,30 @@
   </header>
 
   <main id="main"><div class="wrap">
-    {% block crumbs %}{% endblock %}
+    {% if section and section != "home" %}
+    {# Хлібні крихти: батьківська сторінка дає «Головна › назва розділу», діти її розширюють #}
+    <nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'home' %}">Головна</a> › {% block crumbs %}{{ section_label }}{% endblock %}</nav>
+    {% endif %}
     {% block content %}{% endblock %}
   </div></main>
+
+  <section class="help-strip" aria-label="Допомога">
+    <div class="wrap">
+      {# Смуга допомоги: дані з context processor, сторінки можуть доповнити її через block.super #}
+      {% block help_strip %}
+      <strong>Потрібна допомога?</strong>
+      <span>{{ company.hours.days }}, {{ company.hours.time }}</span>
+      <a href="tel:{{ company.phone_href }}">{{ company.phone }}</a>
+      <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+      {% endblock %}
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>Contoso Ltd.</a>
-        <p>Програмне забезпечення для логістики та торгівлі з 2009 року.</p>
+        <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>{{ company.name }}</a>
+        <p>{{ company.name }} — {{ company.tagline }} Працюємо з {{ company.founded }} року.</p>
       </div>
       <div>
         <h4>Розділи</h4>
@@ -52,13 +68,13 @@
       <div>
         <h4>Контакти</h4>
         <ul>
-          <li><a href="mailto:info@contoso.example">info@contoso.example</a></li>
-          <li><a href="tel:+380441234567">+38 044 123 45 67</a></li>
-          <li>Київ · Одеса · Париж · Відень</li>
+          <li><a href="mailto:{{ company.email }}">{{ company.email }}</a></li>
+          <li><a href="tel:{{ company.phone_href }}">{{ company.phone }}</a></li>
+          <li>{% for city in company.cities %}{{ city }}{% if not forloop.last %} · {% endif %}{% endfor %}</li>
         </ul>
       </div>
     </div>
-    <div class="footer-bar"><div class="wrap"><span>© 2026 Contoso Ltd.</span><a href="#main">Нагору ↑</a></div></div>
+    <div class="footer-bar"><div class="wrap"><span>© {% now "Y" %} {{ company.name }}</span><a href="#main">Нагору ↑</a></div></div>
   </footer>
 </body>
 </html>

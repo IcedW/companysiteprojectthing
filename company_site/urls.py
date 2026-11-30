@@ -22,6 +22,7 @@ urlpatterns = [
 
     # Контакти: /contacts/france, /contacts/ukraine, /contacts/austria
     path("contacts/", views.contacts, name="contacts"),
+    path("complaint/", views.complaint, name="complaint"),
     re_path(r"^contacts/(?P<country>[-\w]+)/?$", views.contacts_country, name="contacts-country"),
     re_path(r"^contacts/.+$", views.contacts),
 

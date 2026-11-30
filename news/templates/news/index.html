@@ -1,9 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Новини{% if category %}: {{ category.name }}{% endif %} – Contoso Ltd.{% endblock %}
-{% block crumbs %}{% if category %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'news:index' %}">Новини</a> › {{ category.name }}</nav>{% endif %}{% endblock %}
+{% load site_filters %}
+{% block title %}Новини{% if category %}: {{ category.name }}{% endif %} – {{ block.super }}{% endblock %}
+{% block crumbs %}{% if category %}<a href="{% url 'news:index' %}">{{ block.super }}</a> › {{ category.name }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block content %}
 <h1>Новини{% if category %}: {{ category.name }}{% endif %}</h1>
-<p class="lead">Останні події в житті компанії.</p>
+{% with total=items|length %}
+<p class="lead">Останні події в житті компанії. Знайдено: {{ total }} {{ total|plural_uk:"публікація,публікації,публікацій" }}.</p>
+{% endwith %}
 
 <nav class="subnav" aria-label="Категорії новин">
   <a href="{% url 'news:index' %}"{% if not category %} class="active" aria-current="page"{% endif %}>Усі</a>

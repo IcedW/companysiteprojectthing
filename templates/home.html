@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}Contoso Ltd. – програмне забезпечення для логістики та торгівлі{% endblock %}
+{% load static site_filters %}
+{% block title %}{{ block.super }} – програмне забезпечення для логістики та торгівлі{% endblock %}
 {% block content %}
 <section class="hero">
   <div class="hero-text">
-    <p class="eyebrow">Contoso Ltd. · з 2009 року</p>
+    <p class="eyebrow">{{ company.name }} · з {{ company.founded }} року</p>
     <h1>Програмне забезпечення для логістики та торгівлі</h1>
     <p class="lead">Керуйте складами, маршрутами й продажами в одному місці. Працюємо в Україні, Франції та Австрії.</p>
     <div class="actions">
@@ -19,10 +19,33 @@
   {% for s in stats %}<div class="card stat"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>{% endfor %}
 </section>
 
-<div class="section-head"><h2>Популярні товари</h2><a class="link" href="{% url 'catalog:index' %}">Увесь каталог →</a></div>
-<div class="product-grid">
-  {% for product in products %}{% include "catalog/_card.html" %}{% endfor %}
+{# showcase — складний словник: у ньому кілька колекцій об'єктів класу Product #}
+{% with popular=showcase.popular premium=showcase.premium %}
+<div class="section-head">
+  <h2>Популярні товари</h2>
+  <a class="link" href="{% url 'catalog:index' %}">Увесь каталог →</a>
 </div>
+{% if premium %}
+  <p class="group-note">Серед них {{ premium|length }} {{ premium|length|plural_uk:"преміальний товар,преміальні товари,преміальних товарів" }}: {% for p in premium %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+{% endif %}
+<div class="product-grid">
+  {% for product in popular %}{% include "catalog/_card.html" %}{% endfor %}
+</div>
+{% endwith %}
+
+{% with sale=showcase.on_sale %}
+<div class="section-head">
+  <h2>Знижки тижня</h2>
+  <span class="meta">{{ sale|length }} {{ sale|length|plural_uk:"пропозиція,пропозиції,пропозицій" }}</span>
+</div>
+{% if sale %}
+  <div class="product-grid">
+    {% for product in sale %}{% include "catalog/_card.html" %}{% endfor %}
+  </div>
+{% else %}
+  <p class="empty">Зараз немає акційних пропозицій</p>
+{% endif %}
+{% endwith %}
 
 <div class="section-head"><h2>Останні новини</h2><a class="link" href="{% url 'news:index' %}">Усі новини →</a></div>
 <div class="grid">

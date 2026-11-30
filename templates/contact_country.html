@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Контакти: {{ country.name }} – Contoso Ltd.{% endblock %}
-{% block crumbs %}<nav class="breadcrumb" aria-label="Навігація"><a href="{% url 'contacts' %}">Контакти</a> › {{ country.name }}</nav>{% endblock %}
+{% block title %}Контакти: {{ country.name }} – {{ block.super }}{% endblock %}
+{% block crumbs %}<a href="{% url 'contacts' %}">{{ block.super }}</a> › {{ country.name }}{% endblock %}
 {% block content %}
 <h1>{{ country.name }}</h1>
 <p class="lead">{{ country.intro }}</p>

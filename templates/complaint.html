@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Скарга на товар або послугу – Contoso Ltd.{% endblock %}
+{% block content %}
+<div class="complaint-page">
+  <p class="eyebrow">ЗВОРОТНИЙ ЗВ’ЯЗОК</p>
+  <h1>Скарга на товар або послугу</h1>
+  <p class="lead">Заповніть форму, щоб описати проблему з придбаним товаром або отриманою послугою.</p>
+
+  {% if submitted %}
+    <section class="complaint-success" role="status">
+      <h2>Форму заповнено</h2>
+      <p>Дякуємо за звернення. Це демонстраційна форма: дані перевірено, але вони не надсилаються компанії та не зберігаються.</p>
+      <a class="btn" href="{% url 'complaint' %}">Подати ще одну скаргу</a>
+    </section>
+  {% else %}
+    <form class="complaint-form" method="post" novalidate>
+      {% csrf_token %}
+      {% if errors.contact %}<p class="form-error" role="alert">{{ errors.contact }}</p>{% endif %}
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="full_name">Ім’я та прізвище <span>*</span></label>
+          <input id="full_name" name="full_name" type="text" autocomplete="name" value="{{ values.full_name }}" required>
+          {% if errors.full_name %}<small class="form-error">{{ errors.full_name }}</small>{% endif %}
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" value="{{ values.email }}">
+        </div>
+        <div class="form-field">
+          <label for="phone">Номер телефону</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" value="{{ values.phone }}">
+          <small class="form-hint">Вкажіть email або номер телефону.</small>
+        </div>
+        <div class="form-field">
+          <label for="subject_type">Тип звернення <span>*</span></label>
+          <select id="subject_type" name="subject_type" required>
+            <option value="product" {% if values.subject_type == "product" %}selected{% endif %}>Товар</option>
+            <option value="service" {% if values.subject_type == "service" %}selected{% endif %}>Послуга</option>
+          </select>
+          {% if errors.subject_type %}<small class="form-error">{{ errors.subject_type }}</small>{% endif %}
+        </div>
+        <div class="form-field form-wide">
+          <label for="subject">Назва товару або послуги <span>*</span></label>
+          <input id="subject" name="subject" type="text" value="{{ values.subject }}" required>
+          {% if errors.subject %}<small class="form-error">{{ errors.subject }}</small>{% endif %}
+        </div>
+        <div class="form-field form-wide">
+          <label for="description">Опис скарги <span>*</span></label>
+          <textarea id="description" name="description" rows="6" required>{{ values.description }}</textarea>
+          {% if errors.description %}<small class="form-error">{{ errors.description }}</small>{% endif %}
+        </div>
+      </div>
+      <p class="form-required">Поля, позначені <span>*</span>, обов’язкові для заповнення.</p>
+      <button class="btn" type="submit">Надіслати скаргу</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
