@@ -1,0 +1,65 @@
+{% extends "panel/base.html" %}
+{% block title %}{{ cfg.title }}{% endblock %}
+{% block content %}
+
+<section class="card">
+  <div class="card-header"><h2>// {{ cfg.new_label }}</h2></div>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="create">
+    {% for field in create_form %}{% include "panel/_field.html" %}{% endfor %}
+    <div class="field wide"><button class="btn btn-primary" type="submit">+ Додати</button></div>
+  </form>
+</section>
+
+<section class="card pink">
+  <div class="card-header">
+    <h2>// {{ cfg.title }} <span class="count">{{ rows|length }}</span></h2>
+    <input type="search" class="search-box" data-filter="#dataTable" placeholder="Пошук у таблиці…" aria-label="Пошук у таблиці">
+  </div>
+  <div class="table-responsive">
+    <table id="dataTable">
+      <thead>
+        <tr><th>ID</th>{% for h in cfg.headers %}<th>{{ h }}</th>{% endfor %}<th>Операції</th></tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td class="id-code">#{{ row.obj.pk }}</td>
+          {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+          <td class="actions">
+            <button type="button" class="btn btn-edit btn-sm" data-edit data-id="{{ row.obj.pk }}" data-values="{{ row.json }}">Редагувати</button>
+            <form method="post" data-confirm="Видалити «{{ row.obj }}»? Цю дію не можна скасувати.">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="object_id" value="{{ row.obj.pk }}">
+              <button type="submit" class="btn btn-delete btn-sm">Видалити</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="{{ cfg.headers|length|add:2 }}" class="empty-state">[порожньо] {{ cfg.empty_text }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Вікно редагування -->
+<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="modal">
+    <div class="card-header"><h2 id="editTitle">// Редагування</h2><button type="button" class="btn btn-ghost btn-sm" data-close aria-label="Закрити">✕</button></div>
+    <form method="post" class="form-grid" id="editForm">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="update">
+      <input type="hidden" name="object_id" id="edit_object_id">
+      {% for field in edit_form %}{% include "panel/_field.html" %}{% endfor %}
+      <div class="field wide modal-buttons">
+        <button class="btn btn-primary" type="submit">Зберегти зміни</button>
+        <button class="btn btn-ghost" type="button" data-close>Скасувати</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/panel.js' %}" defer></script>{% endblock %}

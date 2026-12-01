@@ -1,0 +1,17 @@
+{% extends "panel/base.html" %}
+{% block title %}Вхід{% endblock %}
+{% block content %}
+<section class="card login">
+  <div class="card-header"><h2>// Вхід</h2></div>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input class="input" type="password" id="password" name="password" autocomplete="current-password" autofocus required>
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    </div>
+    <button class="btn btn-primary" type="submit">Увійти</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,101 @@
+/* Панель керування Contoso — у тій самій темній палітрі, що й сайт */
+:root {
+  --bg: #1e1e1e; --panel: #252526; --chrome: #2d2d30; --input: #1a1a1c;
+  --border: #3f3f46; --text: #d4d4d4; --muted: #a0a0a0; --white: #fff;
+  --purple: #68217a; --accent: #b180d7; --blue: #569cd6; --teal: #4ec9b0;
+  --yellow: #dcdcaa; --red: #f48771; --green: #6a9955;
+  --ui: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; padding: 1.5rem 1rem 4rem; background: var(--bg); color: var(--text); font: 15px/1.5 var(--ui);
+  background-image: radial-gradient(circle at 12% 0%, rgba(104,33,122,.28), transparent 40%); }
+.container { max-width: 1240px; margin: 0 auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* шапка */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-bottom: 1.25rem; padding: 1.1rem 1.5rem; background: var(--chrome); border: 1px solid var(--border); border-left: 4px solid var(--accent); }
+.brand-title { display: flex; align-items: center; gap: .75rem; }
+.brand-tag { padding: .15rem .55rem; background: var(--purple); color: var(--white); font: 700 .72rem var(--mono); letter-spacing: 1px; }
+.top h1 { font-size: 1.6rem; font-weight: 300; color: var(--white); }
+.subtitle { margin-top: .15rem; color: var(--teal); font: .8rem var(--mono); }
+.top-actions { display: flex; gap: .6rem; }
+
+/* вкладки */
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.5rem; }
+.tabs a { padding: .5rem 1rem; background: var(--panel); border: 1px solid var(--border); color: var(--muted); transition: .15s; }
+.tabs a:hover { color: var(--white); border-color: var(--accent); }
+.tabs a.active { background: var(--purple); border-color: var(--accent); color: var(--white); }
+.count { display: inline-block; min-width: 1.5em; padding: 0 .4em; margin-left: .25em; background: rgba(255,255,255,.1); border-radius: 999px;
+  color: var(--yellow); font: .75rem var(--mono); text-align: center; }
+
+/* повідомлення */
+.messages { margin-bottom: 1.25rem; }
+.alert { margin-bottom: .5rem; padding: .75rem 1rem; background: rgba(106,153,85,.14); border: 1px solid var(--green); border-left-width: 5px; color: #b5d9a0; font: .88rem var(--mono); }
+.alert.error { background: rgba(244,135,113,.12); border-color: var(--red); color: #ffd0c6; }
+
+/* картки */
+.card { position: relative; margin-bottom: 1.75rem; padding: 1.5rem; background: var(--panel); border: 1px solid var(--border); }
+.card::before { content: ""; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--accent); }
+.card.pink::before { background: var(--teal); }
+.card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-bottom: 1.25rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+.card-header h2 { color: var(--white); font-size: 1.1rem; font-weight: 600; letter-spacing: .5px; }
+
+/* форми */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; align-items: start; }
+.field.wide { grid-column: 1 / -1; }
+label { display: block; margin-bottom: .3rem; color: var(--muted); font: .76rem var(--mono); text-transform: uppercase; letter-spacing: .8px; }
+.input { width: 100%; padding: .6rem .8rem; background: var(--input); border: 1px solid var(--border); color: var(--text); font: .92rem var(--mono); transition: border-color .15s; }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+textarea.input { resize: vertical; }
+.check { display: flex; align-items: center; gap: .6rem; margin-top: 1.4rem; color: var(--text); font: inherit; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+.has-error .input { border-color: var(--red); }
+.error { margin-top: .3rem; color: var(--red); font-size: .84rem; }
+.login { max-width: 420px; margin: 3rem auto; }
+
+/* кнопки */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .6rem 1.3rem; border: 1px solid transparent; background: none;
+  color: var(--white); font: 600 .88rem var(--ui); cursor: pointer; transition: .15s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--purple); border-color: var(--accent); }
+.btn-primary:hover { background: #7e2b96; }
+.btn-ghost { border-color: var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--white); }
+.btn-sm { padding: .3rem .7rem; font-size: .8rem; }
+.btn-edit { border-color: var(--yellow); color: var(--yellow); }
+.btn-edit:hover { background: var(--yellow); color: #1e1e1e; }
+.btn-delete { border-color: var(--red); color: var(--red); }
+.btn-delete:hover { background: var(--red); color: #1e1e1e; }
+
+/* таблиці */
+.search-box { width: 100%; max-width: 280px; padding: .5rem .8rem; background: var(--input); border: 1px solid var(--border); color: var(--text); font: .85rem var(--mono); }
+.search-box:focus { outline: none; border-color: var(--accent); }
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: .75rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid #333337; }
+th { background: rgba(177,128,215,.08); color: var(--accent); font: .74rem var(--mono); text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+tbody tr:hover { background: rgba(255,255,255,.03); }
+.id-code { color: var(--muted); font: .82rem var(--mono); }
+.actions { display: flex; gap: .5rem; white-space: nowrap; }
+.actions form { display: inline; }
+.empty-state { padding: 2rem; text-align: center; color: var(--muted); font: .88rem var(--mono); }
+
+/* огляд */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+.stat-card { display: flex; flex-direction: column; gap: .2rem; margin: 0; transition: border-color .15s; }
+.stat-card:hover { border-color: var(--accent); }
+.stat-label { color: var(--muted); font: .74rem var(--mono); text-transform: uppercase; letter-spacing: 1px; }
+.stat-val { color: var(--yellow); font-size: 2rem; font-weight: 300; line-height: 1.1; }
+.stat-link { color: var(--blue); font-size: .85rem; }
+
+/* вікно редагування */
+.modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 1rem; background: rgba(10,8,14,.8); }
+.modal-backdrop.active { display: flex; }
+.modal { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; padding: 1.5rem; background: var(--panel); border: 1px solid var(--accent); box-shadow: 0 0 40px rgba(104,33,122,.5); animation: pop .18s ease-out; }
+.modal-buttons { display: flex; gap: .75rem; }
+@keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

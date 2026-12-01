@@ -1,0 +1,46 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Панель{% endblock %} – Панель керування Contoso</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/panel.css' %}">
+</head>
+<body>
+<div class="container">
+
+  <header class="top">
+    <div>
+      <div class="brand-title"><span class="brand-tag">ADMIN</span><h1>Панель керування</h1></div>
+      <p class="subtitle">&gt; contoso // django_orm // sqlite</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-ghost btn-sm" href="{% url 'home' %}">← На сайт</a>
+      {% if panel_nav %}
+      <form method="post" action="{% url 'panel:logout' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">Вийти</button></form>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if panel_nav %}
+  <nav class="tabs" aria-label="Сутності">
+    <a href="{% url 'panel:dashboard' %}"{% if active == "dashboard" %} class="active" aria-current="page"{% endif %}>Огляд</a>
+    {% for item in panel_nav %}
+    <a href="{% url 'panel:entity' item.slug %}"{% if cfg.slug == item.slug %} class="active" aria-current="page"{% endif %}>{{ item.title }} <span class="count">{{ item.count }}</span></a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  {% if messages %}
+  <div class="messages" role="status">
+    {% for message in messages %}<div class="alert {{ message.tags }}">{{ message }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

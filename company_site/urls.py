@@ -9,6 +9,7 @@ urlpatterns = [
     # Окремі застосунки проєкту (кожен має власні urls.py)
     path("catalog/", include("catalog.urls")),
     path("news/", include("news.urls")),
+    path("panel/", include("panel.urls")),  # кастомна панель керування
 
     # Керівництво: /management/, підрозділ /management/kovalenko, решта → розділ
     path("management/", views.management, name="management"),
