@@ -14,10 +14,14 @@ INSTALLED_APPS = [
     "news",
     "django.contrib.messages",  # повідомлення в панелі керування
     "panel",
+    "accounts",
+    "rest_framework",
+    "api",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -35,6 +39,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "company_site.context_processors.site",
                 "django.contrib.messages.context_processors.messages",
+                "accounts.context_processors.user",
             ],
         },
     },
@@ -63,3 +68,23 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 PANEL_PASSWORD = os.environ.get("PANEL_PASSWORD", "admin")
 # Повідомлення зберігаються в cookie — сесії та таблиці в базі не потрібні.
 MESSAGE_STORAGE = "django.contrib.messages.storage.cookie.CookieStorage"
+
+# ---------- облікові записи (accounts) ----------
+# Сесія зберігається в підписаному cookie — таблиця сесій у базі не потрібна.
+# Самі користувачі живуть у пам'яті процесу (див. accounts/store.py).
+SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7  # тиждень
+
+# ---------- Django REST Framework ----------
+REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+        "rest_framework.renderers.BrowsableAPIRenderer",  # зручний HTML-інтерфейс у браузері
+    ],
+    # У проєкті немає django.contrib.auth, тому вбудований AnonymousUser DRF не підходить
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "UNAUTHENTICATED_USER": "api.users.AnonymousUser",
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+    "DEFAULT_PAGINATION_CLASS": "api.pagination.StandardPagination",
+    "DEFAULT_THROTTLE_RATES": {"anon": "20/hour"},  # ліміт для відкритого створення скарг
+}

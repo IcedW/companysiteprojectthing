@@ -1,8 +1,9 @@
-from django.http import HttpResponsePermanentRedirect
+from django.http import HttpResponsePermanentRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import Resolver404, resolve
 
-from catalog.data import PRODUCTS
+from accounts.auth import login_required
+from catalog.models import Product
 from news.data import NEWS
 
 from .content import (ABOUT_PAGES, CONTACT_COUNTRIES, DEPARTMENTS, PEOPLE, STATS)
@@ -19,15 +20,18 @@ def _team_summary():
     }
 
 
+@login_required  # головна доступна лише авторизованим користувачам
 def home(request):
-    on_sale = sorted((p for p in PRODUCTS if p.discount > 0), key=lambda p: -p.discount)
+    products = Product.objects.select_related("category")
+    premium = products.filter(price__gt=Product.PREMIUM_FROM).order_by("-price", "pk")
     context = {
         "stats": STATS,
-        # складний словник: колекції об'єктів класу Product
+        # складний словник: колекції об'єктів моделі Product із бази даних
         "showcase": {
-            "popular": PRODUCTS[:6],
-            "on_sale": on_sale[:3],
-            "premium": [p for p in PRODUCTS if p.is_premium],
+            "popular": list(products.order_by("pk")[:6]),
+            "on_sale": list(products.filter(discount__gt=0).order_by("-discount", "pk")[:3]),
+            "premium": list(premium[:3]),
+            "premium_total": premium.count(),
         },
         "latest_news": NEWS[:3],
     }
@@ -95,6 +99,8 @@ def unknown(request):
     постійну переадресацію. В іншому випадку — сторінка 404.
     """
     path = request.path_info
+    if path.startswith("/api/"):  # для API відповідаємо JSON, а не HTML-сторінкою
+        return JsonResponse({"detail": "Не знайдено."}, status=404)
     if not path.endswith("/"):
         try:
             match = resolve(path + "/")

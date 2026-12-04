@@ -2,7 +2,7 @@
 {% load static site_filters %}
 {% block title %}{{ product.name }} – Каталог – {{ block.super }}{% endblock %}
 {% block description %}{{ product.description }}{% endblock %}
-{% block crumbs %}<a href="{% url 'catalog:index' %}">{{ block.super }}</a> › <a href="{% url 'catalog:category' product.category %}">{{ product.category_name }}</a> › {{ product.name }}{% endblock %}
+{% block crumbs %}<a href="{% url 'catalog:index' %}">{{ block.super }}</a> › <a href="{% url 'catalog:category' product.category.slug %}">{{ product.category_name }}</a> › {{ product.name }}{% endblock %}
 {% block content %}
 {% with p=pricing %}
 <div class="detail">

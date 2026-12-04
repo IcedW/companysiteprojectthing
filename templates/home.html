@@ -26,7 +26,7 @@
   <a class="link" href="{% url 'catalog:index' %}">Увесь каталог →</a>
 </div>
 {% if premium %}
-  <p class="group-note">Серед них {{ premium|length }} {{ premium|length|plural_uk:"преміальний товар,преміальні товари,преміальних товарів" }}: {% for p in premium %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+  <p class="group-note">У каталозі {{ showcase.premium_total }} {{ showcase.premium_total|plural_uk:"преміальний товар,преміальні товари,преміальних товарів" }}, зокрема: {% for p in premium %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
 {% endif %}
 <div class="product-grid">
   {% for product in popular %}{% include "catalog/_card.html" %}{% endfor %}

@@ -1,0 +1,14 @@
+{% if paginator.count %}
+<p class="pagination-info">Показано {{ page_obj.start_index }}–{{ page_obj.end_index }} з {{ paginator.count }}</p>
+{% endif %}
+{% if page_obj.has_other_pages %}
+<nav class="pagination" aria-label="Сторінки каталогу">
+  {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" rel="prev">← Назад</a>{% else %}<span class="disabled">← Назад</span>{% endif %}
+  {% for item in page_range %}
+    {% if item.gap %}<span class="gap">…</span>
+    {% elif item.number == page_obj.number %}<span class="current" aria-current="page">{{ item.number }}</span>
+    {% else %}<a href="?page={{ item.number }}">{{ item.number }}</a>{% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" rel="next">Далі →</a>{% else %}<span class="disabled">Далі →</span>{% endif %}
+</nav>
+{% endif %}

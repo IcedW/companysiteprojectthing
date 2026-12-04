@@ -14,6 +14,20 @@
   <a class="skip" href="#main">До змісту</a>
 
   <header class="site-header">
+    <div class="userbar">
+      <div class="wrap">
+        <span class="contact-hint">{{ company.hours.days }}, {{ company.hours.time }} · {{ company.phone }}</span>
+        <div class="userbar-auth">
+          {% if current_user %}
+          <span class="greeting">Добрий день, <strong>{{ current_user }}</strong>!</span>
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="link-btn" type="submit">Вийти</button></form>
+          {% else %}
+          <a href="{% url 'accounts:login' %}">Увійти</a>
+          <a class="link-btn" href="{% url 'accounts:register' %}">Реєстрація</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
     <div class="wrap bar">
       <a class="brand" href="{% url 'home' %}"><i aria-hidden="true">C</i>{{ company.name }}</a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Відкрити меню">

@@ -28,7 +28,7 @@
   {% with count=group.products|length %}
   <div class="section-head group-head">
     {% if page.active %}<h2>{{ count }} {{ count|plural_uk:"товар,товари,товарів" }}</h2>{% else %}<h2>{{ group.category.name }}</h2>{% endif %}
-    <span class="meta">разом {{ group.subtotal|money }}{% if group.discounted %} · зі знижкою {{ group.discounted|length }} з {{ count }}{% endif %}</span>
+    <span class="meta">на сторінці разом {{ group.subtotal|money }}{% if group.discounted %} · зі знижкою {{ group.discounted|length }} з {{ count }}{% endif %}</span>
   </div>
   {% if not page.active %}<p class="group-note">{{ group.category.description }}</p>{% endif %}
   <div class="product-grid">
@@ -36,6 +36,8 @@
   </div>
   {% endwith %}
 {% empty %}
-  <p class="empty spaced">Товарів поки немає</p>
+  <p class="empty spaced">Товарів поки немає. Додайте їх у панелі керування або виконайте <code>python manage.py seed_demo</code>.</p>
 {% endfor %}
+
+{% include "catalog/_pagination.html" %}
 {% endblock %}

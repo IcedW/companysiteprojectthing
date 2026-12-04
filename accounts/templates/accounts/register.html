@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація – {{ block.super }}{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Реєстрація</h1>
+  <p class="lead">Створіть обліковий запис — після реєстрації ви одразу увійдете на сайт.</p>
+  <form method="post" class="auth-form" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "accounts/_form.html" %}
+    <button class="btn" type="submit">Зареєструватися</button>
+  </form>
+  <p class="auth-switch">Уже є обліковий запис? <a class="link" href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Увійти</a></p>
+</section>
+{% endblock %}

@@ -3,6 +3,8 @@ from decimal import ROUND_HALF_UP, Decimal
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
+from . import data as static_content
+
 
 class Category(models.Model):
     """Категорія товарів: Гаджети, Периферія, Аксесуари."""
@@ -49,3 +51,40 @@ class Product(models.Model):
         """Ціна з урахуванням знижки."""
         value = self.price * (100 - self.discount) / Decimal(100)
         return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+    # ---- властивості для шаблонів (не змінюють схему бази даних) ----
+    PREMIUM_FROM = 5000
+    PLACEHOLDER_IMAGE = "catalog/img/placeholder.svg"
+
+    @property
+    def category_name(self):
+        return self.category.name
+
+    @property
+    def is_premium(self):
+        return self.price > self.PREMIUM_FROM
+
+    @property
+    def saving(self):
+        """Скільки гривень економить знижка."""
+        return self.price - self.final_price
+
+    @property
+    def _static(self):
+        return static_content.BY_SLUG.get(self.slug)
+
+    @property
+    def image(self):
+        return self._static.image if self._static else self.PLACEHOLDER_IMAGE
+
+    @property
+    def description(self):
+        if self._static:
+            return self._static.description
+        return f"{self.name} — товар категорії «{self.category.name}». Докладний опис буде додано пізніше."
+
+    @property
+    def specs(self):
+        if self._static:
+            return self._static.specs
+        return [("Категорія", self.category.name), ("Артикул", self.slug)]

@@ -10,6 +10,8 @@ urlpatterns = [
     path("catalog/", include("catalog.urls")),
     path("news/", include("news.urls")),
     path("panel/", include("panel.urls")),  # кастомна панель керування
+    path("accounts/", include("accounts.urls")),  # реєстрація, вхід, вихід
+    path("api/v1/", include("api.urls")),  # REST API (Django REST Framework)
 
     # Керівництво: /management/, підрозділ /management/kovalenko, решта → розділ
     path("management/", views.management, name="management"),
